@@ -6,7 +6,7 @@
 # This file is part of https://github.com/jakoch/php-wasm-devbox
 #
 
-FROM debian:bookworm-slim@sha256:e67eeead736ff7bbe258ef088bff683635c561b1fcfefad0806c1df4ab49ce0e AS build-stage
+FROM debian:bookworm-slim@sha256:8fc23199a66929a35c183c2592c022cd5a99f07fd512fc0e1b9cee4b7329fe2c AS build-stage
 
 # +-----------------------------+
 # | ARGS                        |
@@ -319,6 +319,6 @@ RUN set -e; \
 # The folder /php-wasm contains the compiled PHP-WASM module.
 #
 
-FROM debian:trixie-slim@sha256:8aa5a7bf5a1955bddbe7d74fcdd0b91ab30e74362a8b73af672b0481b35b44a0 AS deploy-stage
+FROM debian:trixie-slim@sha256:faa19aad47c2bab02ff384beff2e98af8a452d6a089015a639b502e123d48979 AS deploy-stage
 
 COPY --from=build-stage /php-wasm /php-wasm
